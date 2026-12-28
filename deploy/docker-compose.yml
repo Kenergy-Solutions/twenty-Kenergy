@@ -24,6 +24,19 @@ x-twenty-common: &twenty-common
     # NODE_ENV=production. Dann scheitert schon die Installation der App,
     # nicht erst die Ausfuehrung.
     LOGIC_FUNCTION_TYPE: ${LOGIC_FUNCTION_TYPE:-LOCAL}
+    # Stehen im gemeinsamen Anker, weil auch der Worker sie braucht: Mail-
+    # und Kalendersync laufen dort und erneuern die Microsoft-Token mit
+    # Client-ID und -Secret.
+    AUTH_MICROSOFT_ENABLED: ${AUTH_MICROSOFT_ENABLED:-false}
+    AUTH_MICROSOFT_CLIENT_ID: ${AUTH_MICROSOFT_CLIENT_ID:-}
+    AUTH_MICROSOFT_CLIENT_SECRET: ${AUTH_MICROSOFT_CLIENT_SECRET:-}
+    AUTH_MICROSOFT_CALLBACK_URL: ${AUTH_MICROSOFT_CALLBACK_URL:-}
+    AUTH_MICROSOFT_APIS_CALLBACK_URL: ${AUTH_MICROSOFT_APIS_CALLBACK_URL:-}
+    MESSAGING_PROVIDER_MICROSOFT_ENABLED: ${MESSAGING_PROVIDER_MICROSOFT_ENABLED:-false}
+    CALENDAR_PROVIDER_MICROSOFT_ENABLED: ${CALENDAR_PROVIDER_MICROSOFT_ENABLED:-false}
+    # Fest verdrahtet, nicht ueber .env ueberschreibbar: bei false kann nach
+    # dem ersten Workspace niemand mehr einen eigenen anlegen.
+    IS_MULTIWORKSPACE_ENABLED: "false"
   restart: always
 
 services:
